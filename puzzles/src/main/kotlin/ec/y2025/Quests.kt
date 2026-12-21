@@ -2,7 +2,6 @@ package ec.y2025
 
 import ec.Quest
 
-/** Quests for 2025. `make new` appends here; the compiler checks every entry exists. */
 val quests: Map<Int, () -> Quest> = mapOf(
     1 to ::Quest01,
     2 to ::Quest02,
@@ -16,5 +15,4 @@ val quests: Map<Int, () -> Quest> = mapOf(
     10 to ::Quest10,
     11 to ::Quest11,
     12 to ::Quest12,
-    // make new: quests
 )

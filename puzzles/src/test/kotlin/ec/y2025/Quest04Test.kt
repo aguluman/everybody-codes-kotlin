@@ -23,7 +23,6 @@ class Quest04Test {
         assertEquals(Answer(6818), quest.part3(SHAFTS))
     }
 
-    /** The reasoning, tested directly: changing or reordering the middle gears never changes an answer. */
     @Test fun `the middle gears cancel`() {
         for (middle in listOf(emptyList(), listOf("35", "50", "75"), listOf("7"), listOf("999", "1", "64"))) {
             val train = (listOf("102") + middle + listOf("13")).joinToString("\n")
@@ -40,7 +39,6 @@ class Quest04Test {
         assertEquals(quest.part3(SHAFTS), quest.part3("5\n10|50\n10|50\n27|27\n18|36\n7|21\n11"))
     }
 
-    /** One model for all three parts: a single middle gear is exactly a shaft whose two gears are equal. */
     @Test fun `a single gear is an equal shaft`() {
         val asShafts = "102\n75|75\n50|50\n35|35\n13"
         assertEquals(quest.part1(UNEVEN), quest.part1(asShafts))
@@ -54,7 +52,6 @@ class Quest04Test {
         }
     }
 
-    /** Seventy shafts that each double the speed: 2^70 turns, too large for a Long, must throw. */
     @Test fun `overflow is loud`() {
         val doubling = List(70) { "1|2" }.joinToString("\n")
         assertFailsWith<ArithmeticException> { quest.part3("2\n$doubling\n1") }

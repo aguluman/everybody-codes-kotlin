@@ -7,7 +7,6 @@ interface Quest {
     fun part3(input: String): Answer
 }
 
-/** The three parts of a quest. There is no fourth, and the type says so. */
 enum class Part(val number: Int) {
     One(1),
     Two(2),
@@ -33,19 +32,12 @@ fun Answer(value: Long): Answer = Answer.Num(value)
 fun Answer(value: String): Answer = Answer.Text(value)
 
 
-/**
- * Trimmed, then split into lines. Deliberately not named `lines()`: shadowing the
- * stdlib function with different behaviour hides the trim from every reader.
- */
 fun String.trimmedLines(): List<String> = trim().lineSequence().toList()
 
-/** Paragraphs separated by one or more blank lines. */
 fun String.blocks(): List<String> = trim().split(Regex("""\R\s*\R"""))
 
-/** Every integer in the text, sign-aware. */
 fun String.ints(): List<Int> = NUMBER.findAll(this).map { it.value.toInt() }.toList()
 
-/** Every sign-aware integer in the text as Long, for values that overflow Int. */
 fun String.longs(): List<Long> = NUMBER.findAll(this).map { it.value.toLong() }.toList()
 
 private val NUMBER = Regex("""-?\d+""")

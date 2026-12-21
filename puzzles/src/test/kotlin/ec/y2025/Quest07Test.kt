@@ -71,7 +71,6 @@ class Quest07Test {
         """.trimIndent()
         assertEquals(Answer(25), quest.part3(small))
 
-        // Kharax extends Khara, so its names are counted once; Noxer breaks N > e and is skipped.
         val bigger = """
             Khara,Xaryt,Noxer,Kharax
 

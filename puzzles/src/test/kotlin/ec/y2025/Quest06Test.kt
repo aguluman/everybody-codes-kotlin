@@ -15,7 +15,6 @@ class Quest06Test {
         """.trimIndent()
         assertEquals(Answer(5), quest.part1(sample))
 
-        // Only knights listed *earlier* count: a novice before every knight has no mentor.
         assertEquals(Answer(0), quest.part1("aA"))
     }
 
@@ -33,7 +32,6 @@ class Quest06Test {
             AABCBABCABCabcabcABCCBAACBCa
         """.trimIndent()
         assertEquals(34L, quest.pairsNearby(sample, distance = 10, repeats = 1))
-        // Not 2 × 34: novices near the join reach knights in the other copy.
         assertEquals(72L, quest.pairsNearby(sample, distance = 10, repeats = 2))
         assertEquals(Answer(3442321), quest.part3(sample))
     }

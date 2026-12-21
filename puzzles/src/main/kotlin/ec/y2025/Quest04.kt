@@ -4,17 +4,9 @@ import ec.Answer
 import ec.Quest
 import ec.trimmedLines
 
-/**
- * Quest 4: Teeth of the Wind.
- *
- * Meshed gears turn in inverse proportion to their teeth, so each mesh multiplies the turns by
- * driver / driven. A single middle gear is a shaft whose two gears are equal, so one [Train]
- * model serves all three parts: in parts 1 and 2, every middle gear simply cancels.
- */
 class Quest04 : Quest {
     override fun part1(input: String): Answer = Answer(lastGearTurns(input, firstTurns = 2025))
 
-    /** Inverted: the first gear's turns so the last makes at least [TARGET], rounded up. */
     override fun part2(input: String): Answer {
         val ratio = Train.parse(input).ratio()
         return Answer(Math.ceilDiv(Math.multiplyExact(TARGET, ratio.den), ratio.num))
@@ -22,23 +14,12 @@ class Quest04 : Quest {
 
     override fun part3(input: String): Answer = Answer(lastGearTurns(input, firstTurns = 100))
 
-    /** Full turns of the last gear. Multiplying before dividing keeps it exact until one final rounding down. */
     private fun lastGearTurns(input: String, firstTurns: Long): Long {
         val ratio = Train.parse(input).ratio()
         return Math.multiplyExact(firstTurns, ratio.num) / ratio.den
     }
 
-    /**
-     * Turns of one gear per turn of another: a positive fraction, always in lowest terms. The
-     * constructor is private and this isn't a data class, so there's no copy() to bypass it:
-     * every value was built by [mesh] and is reduced.
-     */
     class Ratio private constructor(val num: Long, val den: Long) {
-        /**
-         * This ratio times driver / driven. Every common factor is cancelled before multiplying, so
-         * each product is only as large as the reduced result; [Math.multiplyExact] throws on a
-         * result too large for a Long.
-         */
         fun mesh(driver: Long, driven: Long): Ratio {
             val g = gcd(driver, driven)
             val dr = driver / g
@@ -53,19 +34,12 @@ class Quest04 : Quest {
         }
     }
 
-    /**
-     * A gear train as the notes describe it. The constructor is private, so every train came through
-     * [parse]: a single gear at each end, since [teeth] refuses a shaft there, and at least one
-     * tooth on every gear.
-     */
     class Train private constructor(val first: Long, val shafts: List<Shaft>, val last: Long) {
-        /** Two gears on one axle: [driven] meshes with the gear before it, [driver] with the gear after. */
         data class Shaft(val driven: Long, val driver: Long)
 
-        /** Turns of the last gear per turn of the first. Each shaft's driver carries the turns on. */
         fun ratio(): Ratio {
-            val (driver, ratio) = shafts.fold(first to Ratio.ONE) { (driver, ratio), shaft ->
-                shaft.driver to ratio.mesh(driver, shaft.driven)
+            val [driver, ratio] = shafts.fold(first to Ratio.ONE) { [driver, ratio], (val driven, val driver1 = driver) ->
+                driver1 to ratio.mesh(driver, driven)
             }
             return ratio.mesh(driver, last)
         }

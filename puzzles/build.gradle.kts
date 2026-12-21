@@ -1,4 +1,3 @@
-// The quests and their solutions: pure code, with no network, no file access and no dependencies.
 plugins {
     kotlin("jvm")
 }
